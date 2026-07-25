@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Faz o aplicativo se adaptar à tela do celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro de Treinos</title>
+
+    
+
+    <!-- Arquivo de estilos -->
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- Manifesto da PWA -->
+    <link rel="manifest" href="./manifest.json">
+
+        <!-- Cor usada pelo navegador e pela interface do app -->
+    <meta name="theme-color" content="#111827">
+
+    <!-- Configurações específicas para iPhone -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="Treinos"
+    >
+
+    <!-- Ícone usado na tela inicial do iPhone -->
+    <link
+        rel="apple-touch-icon"
+        href="./icones/apple-touch-icon.png"
+    >
+    
+</head>
+<body>
+    
+    <header class="cabecalho">
+        <h1>Meus Treinos</h1>
+        <p>Meu sistema de registro de treinos</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Área para registrar um novo treino -->
+        <section class="cartao">
+            <h2>Registrar treino</h2>
+
+            <form id="formTreino">
+
+                <div class="campo">
+                    <label for="dataTreino">Data do treino</label>
+
+                    <input
+                        type="date"
+                        id="dataTreino"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <span class="rotulo-campo">Músculos treinados (marque até 2)</span>
+                    <div class="opcoes-musculos">
+                        <label><input type="checkbox" name="musculos" value="Peito"> Peito</label>
+                        <label><input type="checkbox" name="musculos" value="Costas"> Costas</label>
+                        <label><input type="checkbox" name="musculos" value="Ombros"> Ombros</label>
+                        <label><input type="checkbox" name="musculos" value="Bíceps"> Bíceps</label>
+                        <label><input type="checkbox" name="musculos" value="Tríceps"> Tríceps</label>
+                        <label><input type="checkbox" name="musculos" value="Pernas"> Pernas</label>
+                        <label><input type="checkbox" name="musculos" value="Abdômen"> Abdômen</label>
+                        <label><input type="checkbox" name="musculos" value="Cardio"> Cardio</label>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="quantidadeSeries">Quantidade de séries</label>
+                    <input type="number" id="quantidadeSeries" min="1" max="6" required>
+                </div>
+
+                <div class="campo">
+                    <label for="quantidadeRepeticoes">Quantidade de repetições</label>
+                    <input type="number" id="quantidadeRepeticoes" min="1" max="20" required>
+                </div>
+
+                <button type="submit" class="botao botao-salvar">
+                    Salvar treino
+                </button>
+
+            </form>
+            <br>
+            <button
+                type="button"
+                id="botaoExportar"
+                class="botao">
+                Exportar registros
+            </button>
+
+            <p id="mensagem" class="mensagem"></p>
+        </section>
+
+        <!-- Área para consultar uma data específica -->
+        <section class="cartao">
+            <h2>Consultar por data</h2>
+
+            <div class="consulta">
+
+                <div class="campo">
+                    <label for="dataConsulta">Escolha uma data</label>
+
+                    <input
+                        type="date"
+                        id="dataConsulta"
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    id="botaoConsultar"
+                    class="botao"
+                >
+                    Consultar
+                </button>
+
+                <button
+                    type="button"
+                    id="botaoOntem"
+                    class="botao botao-secundario"
+                >
+                    Ver treino de ontem
+                </button>
+
+            </div>
+
+            <div id="resultadoConsulta"></div>
+        </section>
+
+        <!-- Histórico completo -->
+        <section class="cartao">
+            <div class="titulo-historico">
+                <h2>Histórico de treinos</h2>
+
+                <button
+                    type="button"
+                    id="botaoLimpar"
+                    class="botao botao-perigo"
+                >
+                    Limpar histórico
+                </button>
+            </div>
+
+            <div id="listaTreinos"></div>
+        </section>
+
+    </main>
+<script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", async () => {
+                try {
+                    const registro = await navigator.serviceWorker.register(
+                        "./service-worker.js"
+                    );
+
+                    console.log(
+                        "Service Worker registrado:",
+                        registro.scope
+                    );
+                } catch (erro) {
+                    console.error(
+                        "Erro ao registrar Service Worker:",
+                        erro
+                    );
+                }
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+    "name": "Registro de Treinos",
+    "short_name": "Treinos",
+    "description": "Aplicativo para registrar e consultar treinos realizados.",
+    "lang": "pt-BR",
+    "id": "./",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#eef1f5",
+    "theme_color": "#111827",
+    "icons": [
+        {
+            "src": "./icones/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "./icones/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "./screenshots/tela-mobile.png",
+            "sizes": "390x844",
+            "type": "image/png",
+            "label": "Tela principal do aplicativo de treinos"
+        },
+        {
+            "src": "./screenshots/tela-desktop.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Aplicativo de treinos em uma tela ampla"
+        }
+    ]
+}
