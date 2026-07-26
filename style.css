@@ -5,6 +5,20 @@
     padding: 0;
 }
 
+.rodape {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    border-top: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+.rodape strong {
+    color: #1f2937;
+}
+
 body {
     min-height: 100vh;
     background-color: #eef1f5;
