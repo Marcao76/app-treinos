@@ -1,4 +1,4 @@
-const CACHE_NAME = "treinos-cache-v1";
+const CACHE_NAME = "treinos-cache-v2";
 
 const ARQUIVOS_PARA_CACHE = [
     "./",

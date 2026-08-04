@@ -4,6 +4,7 @@ const dataTreino = document.querySelector("#dataTreino");
 const opcoesMusculos = [...document.querySelectorAll('input[name="musculos"]')];
 const quantidadeSeries = document.querySelector("#quantidadeSeries");
 const quantidadeRepeticoes = document.querySelector("#quantidadeRepeticoes");
+const quantidadePeso = document.querySelector("#quantidadePeso");
 
 const mensagem = document.querySelector("#mensagem");
 const listaTreinos = document.querySelector("#listaTreinos");
@@ -105,6 +106,11 @@ function criarHtmlTreino(treino, mostrarBotaoExcluir = true) {
                 ${treino.quantidadeRepeticoes ?? "Não informada"}
             </p>
 
+            <p>
+                <strong>Quantidade de peso:</strong>
+                ${treino.quantidadePeso != null ? `${treino.quantidadePeso} kg` : "Não informada"}
+            </p>
+
             ${
                 mostrarBotaoExcluir
                     ? `
@@ -204,6 +210,7 @@ formTreino.addEventListener("submit", function (evento) {
         .map((opcao) => opcao.value);
     const series = Number(quantidadeSeries.value);
     const repeticoes = Number(quantidadeRepeticoes.value);
+    const peso = Number(quantidadePeso.value);
 
     if (!dataSelecionada || musculosSelecionados.length === 0) {
         mostrarMensagem(
@@ -224,6 +231,11 @@ formTreino.addEventListener("submit", function (evento) {
         return;
     }
 
+    if (quantidadePeso.value === "" || peso < 0) {
+        mostrarMensagem("Informe uma quantidade de peso válida.", "erro");
+        return;
+    }
+
     const novoTreino = {
         // Date.now() gera um identificador numérico único
         id: Date.now(),
@@ -231,7 +243,8 @@ formTreino.addEventListener("submit", function (evento) {
         data: dataSelecionada,
         musculos: musculosSelecionados,
         quantidadeSeries: series,
-        quantidadeRepeticoes: repeticoes
+        quantidadeRepeticoes: repeticoes,
+        quantidadePeso: peso
     };
 
     const treinos = buscarTreinos();
