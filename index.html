@@ -43,7 +43,7 @@
     
     <header class="cabecalho">
         <h1>Meus Treinos</h1>
-        <p>Sistema experimental simples de registro de treinos</p>
+        <p>Sistema de registro de treinos</p>
     </header>
 
     <main class="container">
@@ -67,30 +67,230 @@
                 <div class="campo">
                     <span class="rotulo-campo">Músculos treinados (marque até 2)</span>
                     <div class="opcoes-musculos">
-                        <label><input type="checkbox" name="musculos" value="Peito"> Peito</label>
-                        <label><input type="checkbox" name="musculos" value="Costas"> Costas</label>
-                        <label><input type="checkbox" name="musculos" value="Ombros"> Ombros</label>
-                        <label><input type="checkbox" name="musculos" value="Bíceps"> Bíceps</label>
-                        <label><input type="checkbox" name="musculos" value="Tríceps"> Tríceps</label>
-                        <label><input type="checkbox" name="musculos" value="Pernas"> Pernas</label>
-                        <label><input type="checkbox" name="musculos" value="Abdômen"> Abdômen</label>
-                        <label><input type="checkbox" name="musculos" value="Cardio"> Cardio</label>
+                        <label><input type="checkbox" id="opcaoPeito" name="musculos" value="Peito"> Peito</label>
+
+                        <div id="opcoesPeito" class="opcoes-exercicios" hidden>
+                            <span class="rotulo-exercicios">Exercícios para peito</span>
+                            <label class="opcao-peito"><input type="checkbox" id="opcaoSupinoReto" name="exerciciosPeito" value="Supino reto"> Supino reto</label>
+                            <label class="opcao-peito"><input type="checkbox" id="opcaoSupinoInclinado" name="exerciciosPeito" value="Supino inclinado"> Supino inclinado</label>
+                            <label class="opcao-peito"><input type="checkbox" id="opcaoSupinoDeclinado" name="exerciciosPeito" value="Supino declinado"> Supino declinado</label>
+                            <label class="opcao-peito"><input type="checkbox" id="opcaoCrucifixo" name="exerciciosPeito" value="Crucifixo"> Crucifixo</label>
+                            <label class="opcao-peito"><input type="checkbox" id="opcaoCrossoverPolia" name="exerciciosPeito" value="Crossover polia"> Crossover polia</label>
+
+                            <div id="detalhesExercicioPeito" class="detalhes-exercicio" hidden>
+                                <div class="campo">
+                                    <label for="quantidadeSeries">Quantidade de séries</label>
+                                    <input type="number" id="quantidadeSeries" min="1" max="6">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadeRepeticoes">Quantidade de repetições</label>
+                                    <input type="number" id="quantidadeRepeticoes" min="1" max="20">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadePeso">Quantidade de peso (kg)</label>
+                                    <input type="number" id="quantidadePeso" min="0" step="0.1">
+                                </div>
+
+                                <button type="button" id="botaoOkExercicioPeito" class="botao botao-ok">Ok</button>
+                            </div>
+                            <button type="button" id="botaoOkPeito" class="botao botao-ok">ok</button>
+                        </div>
+
+                        <label><input type="checkbox" id="opcaoCostas" name="musculos" value="Costas"> Costas</label>
+
+                        <div id="opcoesCostas" class="opcoes-exercicios" hidden>
+                            <span class="rotulo-exercicios">Exercícios para costas</span>
+                            <label class="opcao-costas"><input type="checkbox" id="opcaoPuxadaFrontal" name="exerciciosCostas" value="Puxada frontal"> Puxada frontal</label>
+                            <label class="opcao-costas"><input type="checkbox" id="opcaoRemadaCurvada" name="exerciciosCostas" value="Remada curvada"> Remada curvada</label>
+                            <label class="opcao-costas"><input type="checkbox" id="opcaoRemadaBaixa" name="exerciciosCostas" value="Remada baixa"> Remada baixa</label>
+                            <label class="opcao-costas"><input type="checkbox" id="opcaoPuxadorTriangulo" name="exerciciosCostas" value="Puxador triângulo"> Puxador triângulo</label>
+                            <label class="opcao-costas"><input type="checkbox" id="opcaoPulloverPolia" name="exerciciosCostas" value="Pullover polia"> Pullover polia</label>
+
+                            <div id="detalhesCostas" class="detalhes-exercicio" hidden>
+                                <div class="campo">
+                                    <label for="quantidadeSeriesCostas">Quantidade de séries</label>
+                                    <input type="number" id="quantidadeSeriesCostas" min="1" max="6">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadeRepeticoesCostas">Quantidade de repetições</label>
+                                    <input type="number" id="quantidadeRepeticoesCostas" min="1" max="20">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadePesoCostas">Quantidade de peso (kg)</label>
+                                    <input type="number" id="quantidadePesoCostas" min="0" step="0.1">
+                                </div>
+                            </div>
+                            <button type="button" id="botaoOkCostas" class="botao botao-ok">ok</button>
+                        </div>
+
+                        <label><input type="checkbox" id="opcaoOmbros" name="musculos" value="Ombros"> Ombros</label>
+
+                        <div id="opcoesOmbros" class="opcoes-exercicios" hidden>
+                            <span class="rotulo-exercicios">Exercícios para ombros</span>
+                            <label class="opcao-ombros"><input type="checkbox" id="opcaoElevacaoLateral" name="exerciciosOmbros" value="Elevação lateral"> Elevação lateral</label>
+                            <label class="opcao-ombros"><input type="checkbox" id="opcaoCrucifixoInverso" name="exerciciosOmbros" value="Crucifixo inverso"> Crucifixo inverso</label>
+                            <label class="opcao-ombros"><input type="checkbox" id="opcaoElevacaoFrontal" name="exerciciosOmbros" value="Elevação frontal"> Elevação frontal</label>
+                            <label class="opcao-ombros"><input type="checkbox" id="opcaoEncolhimento" name="exerciciosOmbros" value="Encolhimento"> Encolhimento</label>
+                            <label class="opcao-ombros"><input type="checkbox" id="opcaoDesenvolvimento" name="exerciciosOmbros" value="Desenvolvimento"> Desenvolvimento</label>
+
+                            <div id="detalhesOmbros" class="detalhes-exercicio" hidden>
+                                <div class="campo">
+                                    <label for="quantidadeSeriesOmbros">Quantidade de séries</label>
+                                    <input type="number" id="quantidadeSeriesOmbros" min="1" max="6">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadeRepeticoesOmbros">Quantidade de repetições</label>
+                                    <input type="number" id="quantidadeRepeticoesOmbros" min="1" max="20">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadePesoOmbros">Quantidade de peso (kg)</label>
+                                    <input type="number" id="quantidadePesoOmbros" min="0" step="0.1">
+                                </div>
+                            </div>
+                            <button type="button" id="botaoOkOmbros" class="botao botao-ok">ok</button>
+                        </div>
+
+                        <label><input type="checkbox" id="opcaoBiceps" name="musculos" value="Bíceps"> Bíceps</label>
+
+                        <div id="opcoesBiceps" class="opcoes-exercicios" hidden>
+                            <span class="rotulo-exercicios">Exercícios para bíceps</span>
+                            <label class="opcao-biceps"><input type="checkbox" id="opcaoRoscaScott" name="exerciciosBiceps" value="Rosca Scott"> Rosca Scott</label>
+                            <label class="opcao-biceps"><input type="checkbox" id="opcaoRoscaInclinada" name="exerciciosBiceps" value="Rosca inclinada"> Rosca inclinada</label>
+                            <label class="opcao-biceps"><input type="checkbox" id="opcaoRoscaMartelo" name="exerciciosBiceps" value="Rosca martelo"> Rosca martelo</label>
+                            <label class="opcao-biceps"><input type="checkbox" id="opcaoRoscaAlternada" name="exerciciosBiceps" value="Rosca alternada"> Rosca alternada</label>
+                            <label class="opcao-biceps"><input type="checkbox" id="opcaoRoscaDireta" name="exerciciosBiceps" value="Rosca direta"> Rosca direta</label>
+
+                            <div id="detalhesBiceps" class="detalhes-exercicio" hidden>
+                                <div class="campo">
+                                    <label for="quantidadeSeriesBiceps">Quantidade de séries</label>
+                                    <input type="number" id="quantidadeSeriesBiceps" min="1" max="6">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadeRepeticoesBiceps">Quantidade de repetições</label>
+                                    <input type="number" id="quantidadeRepeticoesBiceps" min="1" max="20">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadePesoBiceps">Quantidade de peso (kg)</label>
+                                    <input type="number" id="quantidadePesoBiceps" min="0" step="0.1">
+                                </div>
+                            </div>
+                            <button type="button" id="botaoOkBiceps" class="botao botao-ok">ok</button>
+                        </div>
+
+                        <label><input type="checkbox" id="opcaoTriceps" name="musculos" value="Tríceps"> Tríceps</label>
+
+                        <div id="opcoesTriceps" class="opcoes-exercicios" hidden>
+                            <span class="rotulo-exercicios">Exercícios para tríceps</span>
+                            <label class="opcao-triceps"><input type="checkbox" id="opcaoTesta" name="exerciciosTriceps" value="Testa"> Testa</label>
+                            <label class="opcao-triceps"><input type="checkbox" id="opcaoRoscaFrancesa" name="exerciciosTriceps" value="Rosca francesa"> Rosca francesa</label>
+                            <label class="opcao-triceps"><input type="checkbox" id="opcaoPoliaBarra" name="exerciciosTriceps" value="Polia barra"> Polia barra</label>
+                            <label class="opcao-triceps"><input type="checkbox" id="opcaoPoliaCorda" name="exerciciosTriceps" value="Polia corda"> Polia corda</label>
+                            <label class="opcao-triceps"><input type="checkbox" id="opcaoBarraV" name="exerciciosTriceps" value="Barra V"> Barra V</label>
+
+                            <div id="detalhesTriceps" class="detalhes-exercicio" hidden>
+                                <div class="campo">
+                                    <label for="quantidadeSeriesTriceps">Quantidade de séries</label>
+                                    <input type="number" id="quantidadeSeriesTriceps" min="1" max="6">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadeRepeticoesTriceps">Quantidade de repetições</label>
+                                    <input type="number" id="quantidadeRepeticoesTriceps" min="1" max="20">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadePesoTriceps">Quantidade de peso (kg)</label>
+                                    <input type="number" id="quantidadePesoTriceps" min="0" step="0.1">
+                                </div>
+                            </div>
+                            <button type="button" id="botaoOkTriceps" class="botao botao-ok">ok</button>
+                        </div>
+
+                        <label><input type="checkbox" id="opcaoPernas" name="musculos" value="Pernas"> Pernas</label>
+
+                        <div id="opcoesPernas" class="opcoes-exercicios" hidden>
+                            <span class="rotulo-exercicios">Exercícios para pernas</span>
+                            <label class="opcao-pernas"><input type="checkbox" id="opcaoLegPress" name="exerciciosPernas" value="Leg press"> Leg press</label>
+                            <label class="opcao-pernas"><input type="checkbox" id="opcaoCadeiraExtensora" name="exerciciosPernas" value="Cadeira extensora"> Cadeira extensora</label>
+                            <label class="opcao-pernas"><input type="checkbox" id="opcaoCadeiraFlexora" name="exerciciosPernas" value="Cadeira flexora"> Cadeira flexora</label>
+                            <label class="opcao-pernas"><input type="checkbox" id="opcaoCadeiraAdutora" name="exerciciosPernas" value="Cadeira adutora"> Cadeira adutora</label>
+                            <label class="opcao-pernas"><input type="checkbox" id="opcaoCadeiraAbdutora" name="exerciciosPernas" value="Cadeira abdutora"> Cadeira abdutora</label>
+
+                            <div id="detalhesPernas" class="detalhes-exercicio" hidden>
+                                <div class="campo">
+                                    <label for="quantidadeSeriesPernas">Quantidade de séries</label>
+                                    <input type="number" id="quantidadeSeriesPernas" min="1" max="6">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadeRepeticoesPernas">Quantidade de repetições</label>
+                                    <input type="number" id="quantidadeRepeticoesPernas" min="1" max="20">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadePesoPernas">Quantidade de peso (kg)</label>
+                                    <input type="number" id="quantidadePesoPernas" min="0" step="0.1">
+                                </div>
+                            </div>
+                            <button type="button" id="botaoOkPernas" class="botao botao-ok">ok</button>
+                        </div>
+
+                        <label><input type="checkbox" id="opcaoAbdomen" name="musculos" value="Abdômen"> Abdômen</label>
+
+                        <div id="opcoesAbdomen" class="opcoes-exercicios" hidden>
+                            <span class="rotulo-exercicios">Exercícios para abdômen</span>
+                            <label class="opcao-abdomen"><input type="checkbox" id="opcaoAbdominalInfra" name="exerciciosAbdomen" value="Abdominal infra"> Abdominal infra</label>
+                            <label class="opcao-abdomen"><input type="checkbox" id="opcaoAbdominalSupra" name="exerciciosAbdomen" value="Abdominal supra"> Abdominal supra</label>
+
+                            <div id="detalhesAbdomen" class="detalhes-exercicio" hidden>
+                                <div class="campo">
+                                    <label for="quantidadeSeriesAbdomen">Quantidade de séries</label>
+                                    <input type="number" id="quantidadeSeriesAbdomen" min="1" max="6">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadeRepeticoesAbdomen">Quantidade de repetições</label>
+                                    <input type="number" id="quantidadeRepeticoesAbdomen" min="1" max="20">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="quantidadePesoAbdomen">Quantidade de peso (kg)</label>
+                                    <input type="number" id="quantidadePesoAbdomen" min="0" step="0.1">
+                                </div>
+                            </div>
+                            <button type="button" id="botaoOkAbdomen" class="botao botao-ok">ok</button>
+                        </div>
+
+                        <label><input type="checkbox" id="opcaoCardio" name="musculos" value="Cardio"> Cardio</label>
+
+                        <div id="opcoesCardio" class="opcoes-exercicios" hidden>
+                            <span class="rotulo-exercicios">Exercícios de cardio</span>
+                            <label class="opcao-cardio"><input type="checkbox" id="opcaoEsteira" name="exerciciosCardio" value="Esteira"> Esteira</label>
+                            <label class="opcao-cardio"><input type="checkbox" id="opcaoEscada" name="exerciciosCardio" value="Escada"> Escada</label>
+                            <label class="opcao-cardio"><input type="checkbox" id="opcaoBicicleta" name="exerciciosCardio" value="Bicicleta"> Bicicleta</label>
+
+                            <div id="detalhesCardio" class="detalhes-exercicio detalhes-cardio" hidden>
+                                <div class="campo">
+                                    <label for="tempoTreinoCardio">Tempo de treino</label>
+                                    <input type="time" id="tempoTreinoCardio" step="1">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="distanciaPercorridaCardio">Distância percorrida</label>
+                                    <input type="time" id="distanciaPercorridaCardio" step="1">
+                                </div>
+                            </div>
+                            <button type="button" id="botaoOkCardio" class="botao botao-ok">ok</button>
+                        </div>
                     </div>
-                </div>
-
-                <div class="campo">
-                    <label for="quantidadeSeries">Quantidade de séries</label>
-                    <input type="number" id="quantidadeSeries" min="1" max="6" required>
-                </div>
-
-                <div class="campo">
-                    <label for="quantidadeRepeticoes">Quantidade de repetições</label>
-                    <input type="number" id="quantidadeRepeticoes" min="1" max="20" required>
-                </div>
-
-                <div class="campo">
-                    <label for="quantidadePeso">Quantidade de peso (kg)</label>
-                    <input type="number" id="quantidadePeso" min="0" step="0.1" required>
                 </div>
 
                 <button type="submit" class="botao botao-salvar">
@@ -98,14 +298,6 @@
                 </button>
 
             </form>
-            <br>
-            <button
-                type="button"
-                id="botaoExportar"
-                class="botao">
-                Exportar registros
-            </button>
-
             <p id="mensagem" class="mensagem"></p>
         </section>
 
@@ -150,20 +342,44 @@
             <div class="titulo-historico">
                 <h2>Histórico de treinos</h2>
 
-                <button
-                    type="button"
-                    id="botaoLimpar"
-                    class="botao botao-perigo"
-                >
-                    Limpar histórico
-                </button>
+                <div class="acoes-historico">
+                    <button
+                        type="button"
+                        id="botaoExibirTreinos"
+                        class="botao"
+                        aria-controls="listaTreinos"
+                        aria-expanded="false"
+                    >
+                        Exibir treinos
+                    </button>
+
+                    <button
+                        type="button"
+                        id="botaoOcultarTreinos"
+                        class="botao botao-secundario"
+                        aria-controls="listaTreinos"
+                        aria-expanded="true"
+                        hidden
+                    >
+                        Ocultar treinos
+                    </button>
+
+                    <button
+                        type="button"
+                        id="botaoLimpar"
+                        class="botao botao-perigo"
+                    >
+                        Limpar histórico
+                    </button>
+                </div>
             </div>
 
-            <div id="listaTreinos"></div>
+            <div id="listaTreinos" hidden></div>
         </section>
 
-    </main>
-<script>
+    </main> 
+    <!-- inicialização da PWA (funcionamento offline)-->
+<script> 
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", async () => {
                 try {
@@ -184,9 +400,10 @@
             });
         }
     </script>
-    <script src="script.js"></script>
+    <script src="script.js"></script> <!--contém a lógica do app-->
     <footer class="rodape">
-    <p>Projetado e desenvolvido por <strong>Marcos Afonso</strong></p>
-</footer>
+        <p>Projetado e desenvolvido por <strong>Marcos Afonso</strong></p>
+        <a href="https://api.whatsapp.com/send/?phone=5541995523732&text&type=phone_number&app_absent=0" rel="noopener noreferrer" target="_blank"><img id="wts" src="icones/images.png" alt="WhatsApp"></a>
+    </footer>
 </body>
 </html>

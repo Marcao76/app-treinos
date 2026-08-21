@@ -8,7 +8,7 @@ const ARQUIVOS_PARA_CACHE = [
     "./manifest.json",
     "./icones/icon-192.png",
     "./icones/icon-512.png",
-    "./icones/apple-touch-icon.png"
+    "./icones/treino.png"
 ];
 
 // Instala o Service Worker e salva os arquivos principais.

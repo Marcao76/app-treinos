@@ -5,7 +5,16 @@
     padding: 0;
 }
 
+#wts{
+    width: 25px;
+    flex-shrink: 0;
+}
+
 .rodape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2cm;
     margin-top: 40px;
     padding: 20px;
     text-align: center;
@@ -116,6 +125,76 @@ body {
     width: auto;
 }
 
+.opcoes-exercicios {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    background-color: #eff6ff;
+}
+
+.opcoes-exercicios[hidden] {
+    display: none;
+}
+
+.opcoes-exercicios .rotulo-exercicios,
+.opcoes-exercicios .botao-ok {
+    grid-column: 1 / -1;
+}
+
+.detalhes-exercicio {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    border-radius: 8px;
+    background-color: #dbeafe;
+}
+
+.detalhes-exercicio[hidden],
+.opcao-peito[hidden],
+.opcao-costas[hidden],
+.opcao-ombros[hidden],
+.opcao-biceps[hidden],
+.opcao-triceps[hidden],
+.opcao-pernas[hidden],
+.opcao-abdomen[hidden],
+.opcao-cardio[hidden] {
+    display: none;
+}
+
+.detalhes-cardio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detalhes-exercicio .campo {
+    margin-bottom: 0;
+}
+
+.detalhes-exercicio .campo input {
+    width: 100%;
+}
+
+.detalhes-exercicio .botao-ok {
+    grid-column: 1 / -1;
+    justify-self: end;
+}
+
+.rotulo-exercicios {
+    font-weight: bold;
+    color: #1d4ed8;
+}
+
+.opcoes-exercicios .botao-ok {
+    justify-self: end;
+    min-width: 80px;
+    padding: 9px 18px;
+}
+
 .campo input,
 .campo select,
 .campo textarea {
@@ -131,6 +210,12 @@ body {
 #quantidadePeso,
 #quantidadeRepeticoes {
     width: 20%;
+}
+
+.detalhes-exercicio #quantidadeSeries,
+.detalhes-exercicio #quantidadePeso,
+.detalhes-exercicio #quantidadeRepeticoes {
+    width: 100%;
 }
 
 .campo input:focus,
@@ -218,6 +303,11 @@ body {
     margin-bottom: 0;
 }
 
+.acoes-historico {
+    display: flex;
+    gap: 10px;
+}
+
 /* Cada treino registrado */
 .item-treino {
     margin-bottom: 15px;
@@ -274,6 +364,19 @@ body {
         padding: 18px;
     }
 
+    .opcoes-exercicios {
+        grid-template-columns: 1fr;
+    }
+
+    .detalhes-exercicio {
+        grid-template-columns: 1fr;
+    }
+
+    .opcoes-exercicios .rotulo-exercicios,
+    .opcoes-exercicios .botao-ok {
+        grid-column: 1;
+    }
+
     .consulta {
         display: block;
     }
@@ -292,7 +395,11 @@ body {
         flex-direction: column;
     }
 
-    .botao-perigo {
+    .acoes-historico {
+        flex-direction: column;
+    }
+
+    .acoes-historico .botao {
         width: 100%;
     }
 }
