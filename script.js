@@ -166,7 +166,11 @@ function criarHtmlTreino(treino, mostrarBotaoExcluir = true) {
     const exerciciosAbdomen = treino.exerciciosAbdomen || [];
     const exerciciosCardio = treino.exerciciosCardio || [];
     const tempoCardio = treino.tempoTreinoCardio || "";
-    const distanciaCardio = treino.distanciaPercorridaCardio || "";
+    const distanciaSalva = String(treino.distanciaPercorridaCardio || "");
+    // Registros antigos guardavam a distância como horário (ex.: "00:05"), sem unidade
+    const distanciaCardio = distanciaSalva && !distanciaSalva.includes(":")
+        ? `${distanciaSalva} km`
+        : distanciaSalva;
 
     return `
         <article class="item-treino">
